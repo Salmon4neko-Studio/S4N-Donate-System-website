@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S4N DONATE SYSTEM 2.0 | 開源自架的實況主贊助平台</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 是從零重寫的自架贊助平台。官方金流外掛、簽章外掛市集，以及共用同一條 OBS 網址的提醒、目標、跑馬燈與 Twitch 聊天。">
+        content="S4N DONATE SYSTEM 2.0 是從零重寫的自架贊助平台。13 個官方外掛、一家一份的金流設定、可自訂的贊助頁，以及共用同一條 OBS 網址的提醒、目標、跑馬燈與 Twitch 聊天。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/">
     <meta property="og:title" content="S4N DONATE SYSTEM 2.0">
@@ -85,7 +85,7 @@
                             看功能與架構
                         </a>
                     </div>
-                    <p class="fine-print">部署步驟在文件站。本站沒有一鍵代管，也不附安裝教學。</p>
+                    <p class="fine-print">部署步驟在文件站，含 Docker Compose 與 Coolify。本站沒有一鍵代管，也不附安裝教學。</p>
                 </div>
                 <figure class="stage">
                     <div class="stage-bar">
@@ -166,8 +166,8 @@
                     <article class="ts-box s4n-card feature-card">
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-                        <h3 class="ts-header">密鑰與簽章</h3>
-                        <p>儀表板只顯示密文欄位「已設定」或「未設定」。官方索引簽章不對、或套件摘要不符，就不會被採用。</p>
+                        <h3 class="ts-header">進階設定與簽章</h3>
+                        <p>加密欄位放在進階設定，畫面只顯示「已設定」或「未設定」。官方索引簽章不對、或套件摘要不符，就不會被採用。</p>
                         <a class="more" href="features.html#security">安全性說明</a>
                     </div>
                     </article>
@@ -177,7 +177,7 @@
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div>
                         <h3 class="ts-header">外掛市集</h3>
-                        <p>模組化單體加上外掛市集。官方外掛與核心一起發布，索引宣告版本、權限與套件摘要。</p>
+                        <p>13 個官方外掛與核心一起發布。索引宣告版本、權限與套件摘要。外掛總覽負責啟用、更新與移除，不再填欄位。</p>
                         <a class="more" href="features.html#plugins">市集怎麼運作</a>
                     </div>
                     </article>
@@ -187,7 +187,7 @@
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></div>
                         <h3 class="ts-header">官方金流</h3>
-                        <p>綠界信用卡、ATM、超商代碼、超商條碼；歐付寶信用卡、ATM、超商代碼。一種付款方式一個外掛。</p>
+                        <p>綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼。一種付款方式一個外掛。商店代號與金鑰在金流設定，一家一份。</p>
                         <a class="more" href="features.html#payments">付款方式清單</a>
                     </div>
                     </article>
@@ -197,7 +197,7 @@
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></div>
                         <h3 class="ts-header">一張 OBS 畫布</h3>
-                        <p>提醒、目標、跑馬燈與 Twitch 聊天共用網址。目標只計算已入帳的贊助。測試贊助不進帳本。</p>
+                        <p>提醒、目標、跑馬燈與 Twitch 聊天共用網址，位置可在畫布上拖曳。正式環境的疊層使用獨立主機。目標只計算已入帳的贊助。測試贊助不進帳本。</p>
                         <a class="more" href="features.html#overlays">疊層內容</a>
                     </div>
                     </article>
@@ -219,7 +219,8 @@
                 <ul class="fact-list">
                     <li class="ts-box"><div class="ts-content"><strong>授權</strong><span>MIT。</span></div></li>
                     <li class="ts-box"><div class="ts-content"><strong>語言</strong><span>介面與文件以繁體中文為主。</span></div></li>
-                    <li class="ts-box"><div class="ts-content"><strong>還沒有的</strong><span>YouTube 聊天來源、贊助頁自訂、多個 API 實例共用的登入限流。語音合成已移除。</span></div></li>
+                    <li class="ts-box"><div class="ts-content"><strong>贊助頁</strong><span>可改頭像、橫幅、主題色與標題。</span></div></li>
+                    <li class="ts-box"><div class="ts-content"><strong>還沒有的</strong><span>YouTube 直播聊天外掛、Twitch 訂閱與小奇點提醒、多個 API 實例共用的登入限流。語音合成已移除。</span></div></li>
                 </ul>
             </div>
         </section>
@@ -228,19 +229,20 @@
             <div class="ts-container">
                 <div class="section-head">
                     <h2 class="ts-header" id="stack-title">技術堆疊</h2>
-                    <p>單一 pnpm monorepo。正式環境由 Caddy 終止 TLS，映像推到 GitHub Container Registry。</p>
+                    <p>單一 pnpm monorepo。正式環境由 Caddy 終止 TLS，映像推到 GitHub Container Registry。同一組映像也可以用 Coolify 部署。</p>
                 </div>
                 <div class="ts-wrap stack-row" role="list">
                     <span class="ts-badge is-outlined" role="listitem">Node.js 22</span>
-                    <span class="ts-badge is-outlined" role="listitem">Hono</span>
+                    <span class="ts-badge is-outlined" role="listitem">Hono 4</span>
                     <span class="ts-badge is-outlined" role="listitem">Prisma 7</span>
                     <span class="ts-badge is-outlined" role="listitem">PostgreSQL 16</span>
-                    <span class="ts-badge is-outlined" role="listitem">Vite</span>
+                    <span class="ts-badge is-outlined" role="listitem">Vite 8</span>
                     <span class="ts-badge is-outlined" role="listitem">React 19</span>
-                    <span class="ts-badge is-outlined" role="listitem">Tocas UI</span>
+                    <span class="ts-badge is-outlined" role="listitem">Tocas UI 5.7</span>
                     <span class="ts-badge is-outlined" role="listitem">Starlight</span>
                     <span class="ts-badge is-outlined" role="listitem">Docker</span>
-                    <span class="ts-badge is-outlined" role="listitem">Caddy</span>
+                    <span class="ts-badge is-outlined" role="listitem">Caddy 2.10</span>
+                    <span class="ts-badge is-outlined" role="listitem">Coolify</span>
                     <span class="ts-badge is-outlined" role="listitem">GHCR</span>
                 </div>
                 <div class="ts-wrap cluster">

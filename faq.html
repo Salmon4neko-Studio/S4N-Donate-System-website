@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>路線與常見問題 | S4N DONATE SYSTEM 2.0</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 已完成與規劃中的項目、MIT 授權，以及和 1.0、Zeabur、語音合成有關的常見問題。">
+        content="S4N DONATE SYSTEM 2.0 已完成與規劃中的項目、MIT 授權，以及和 1.0、Zeabur、語音合成、贊助頁自訂有關的常見問題。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/faq.html">
     <meta property="og:title" content="路線與常見問題 | S4N DONATE SYSTEM 2.0">
@@ -79,13 +79,18 @@
                         <h2 class="ts-header">已完成</h2>
                         <ul class="check-list">
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>模組化單體，以及簽過名的外掛市集</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>營運者初次設定、登入，與伺服器端工作階段</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>綠界與歐付寶的官方金流外掛</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>營運者初次設定、登入，與伺服器端工作階段。密碼為 Argon2id</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>13 個官方外掛。綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>金流設定：各方式獨立開關，一家廠商共用一組金鑰</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>帳本狀態，以及不進帳本的測試贊助</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助提醒、目標、跑馬燈、Twitch 聊天疊層</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>以主金鑰密封外掛密鑰</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助提醒、目標、跑馬燈、Twitch 聊天。同一張畫布，疊層使用獨立主機</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>聊天來源的設定集中在聊天疊層那一頁</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助頁可改頭像、橫幅、主題色與標題</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>以主金鑰密封外掛欄位。進階設定只顯示已設定或未設定</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>設定頁可以移除外掛</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>GitHub 發行版檢查。設 <code class="ts-code">S4N_UPDATE_CHECK=0</code> 可關閉</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>PostgreSQL 事件紀錄，斷線依序號補齊</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>正式環境的 Docker、Caddy 與 GHCR 映像</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>正式環境的 Docker、Caddy、Coolify 與 GHCR 映像</li>
                         </ul>
                     </div>
                     </article>
@@ -95,8 +100,8 @@
                         <div class="ts-content">
                         <h2 class="ts-header">規劃中</h2>
                         <ul class="check-list">
-                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>YouTube 聊天來源。顯示外掛沿用同一份聊天事件，不必改寫。</li>
-                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>贊助頁自訂。版面與外觀還不能由營運者調整。</li>
+                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>官方 YouTube 直播聊天外掛（Google OAuth）。顯示外掛沿用同一份聊天事件，不必改寫。這個版本還沒有。</li>
+                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>官方 Twitch 訂閱與小奇點提醒（EventSub）。這個版本還沒有。</li>
                             <li><i class="fa-regular fa-circle" aria-hidden="true"></i>多個 API 實例共用的登入限流。目前的計數在單一程序的記憶體裡。</li>
                         </ul>
                         <p class="removed-note"><span class="ts-badge pill">已移除</span>語音合成（TTS）已自這個版本移除，不會列入後續規劃。</p>
@@ -130,7 +135,7 @@
                 <details class="ts-box ts-accordion faq-box">
                     <summary>OBS 要加幾個瀏覽器來源？</summary>
                     <div class="faq-content">
-                        <p>一個。提醒、目標、跑馬燈與聊天顯示共用同一條網址、同一張畫布。網址從儀表板的疊層頁產生，正式環境的主機與儀表板分開。步驟見 <a
+                        <p>一個。提醒、目標、跑馬燈與聊天顯示共用同一條網址、同一張畫布，位置可以拖曳。網址從儀表板的疊層頁產生。正式環境的主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。步驟見 <a
                                 href="https://docs.donate-system.salmon4neko.com/guides/operator/" target="_blank"
                                 rel="noopener noreferrer">登入、外掛與疊層</a>。</p>
                     </div>
@@ -139,7 +144,7 @@
                 <details class="ts-box ts-accordion faq-box">
                     <summary>可以同時用綠界和歐付寶嗎？</summary>
                     <div class="faq-content">
-                        <p>可以，但每一種付款方式都是獨立的官方外掛，要各自啟用、各自保存密文。目前列入官方索引的是綠界信用卡、ATM、超商代碼、超商條碼，以及歐付寶信用卡、ATM、超商代碼。歐付寶超商條碼尚未列入。</p>
+                        <p>可以。每一種付款方式都是獨立的官方外掛，要在金流設定各自啟用。商店代號、HashKey 與 HashIV 一家一份：綠界四種共用一組，歐付寶四種共用另一組。官方索引包含綠界與歐付寶的信用卡、ATM、超商代碼、超商條碼。</p>
                     </div>
                 </details>
 
@@ -147,6 +152,15 @@
                     <summary>我可以自己寫一個付款外掛嗎？</summary>
                     <div class="faq-content">
                         <p>這個版本不行。付款、密鑰與網路權限只給允許清單上的官方外掛。社群外掛若權限只落在疊層與儀表板，最多記下安裝狀態，程式不會被執行。</p>
+                    </div>
+                </details>
+
+                <details class="ts-box ts-accordion faq-box">
+                    <summary>贊助頁可以改外觀嗎？</summary>
+                    <div class="faq-content">
+                        <p>可以。儀表板的贊助頁可改頭像、橫幅、主題色、標題、簡介、社群連結與背景，也可以調整預設金額，以及不低於環境變數的最低金額。步驟見 <a
+                                href="https://docs.donate-system.salmon4neko.com/guides/donate-page/" target="_blank"
+                                rel="noopener noreferrer">贊助頁客製化</a>。</p>
                     </div>
                 </details>
 
@@ -161,7 +175,7 @@
                     <summary>文件是哪一種語言？部署教學在哪？</summary>
                     <div class="faq-content">
                         <p>文件以繁體中文撰寫，站點是 <a href="https://docs.donate-system.salmon4neko.com/" target="_blank"
-                                rel="noopener noreferrer">docs.donate-system.salmon4neko.com</a>。本機開發、正式環境與映像說明都在那裡。本站的 <a
+                                rel="noopener noreferrer">docs.donate-system.salmon4neko.com</a>。本機開發、Docker Compose、正式環境、Coolify 與映像說明都在那裡。本站的 <a
                                 href="deploy.html">自架</a>頁只放連結，不附步驟。</p>
                     </div>
                 </details>

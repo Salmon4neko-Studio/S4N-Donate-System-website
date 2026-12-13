@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>功能、架構與安全 | S4N DONATE SYSTEM 2.0</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 的官方金流外掛、OBS 共用畫布、簽章外掛市集、模組化單體架構與安全設計。">
+        content="S4N DONATE SYSTEM 2.0 的 13 個官方外掛、金流設定、可自訂贊助頁、OBS 共用畫布，以及模組化單體與安全設計。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/features.html">
     <meta property="og:title" content="功能、架構與安全 | S4N DONATE SYSTEM 2.0">
-    <meta property="og:description" content="官方金流、共用 OBS 畫布、外掛市集，以及模組化單體怎麼切。">
+    <meta property="og:description" content="13 個官方外掛、金流設定、可自訂贊助頁、共用 OBS 畫布，以及模組化單體怎麼切。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:url" content="https://donate-system.salmon4neko.com/features.html">
@@ -69,6 +69,7 @@
                 <p class="lede">核心擁有帳本。付款外掛只負責開單與驗證通知，通過後才由核心入帳。疊層用權杖連上 WebSocket，不使用登入 Cookie。</p>
                 <nav class="ts-wrap toc" aria-label="本頁章節">
                     <a href="#payments">金流</a>
+                    <a href="#donate">贊助頁</a>
                     <a href="#overlays">疊層</a>
                     <a href="#plugins">外掛市集</a>
                     <a href="#architecture">架構</a>
@@ -121,16 +122,20 @@
                                 <td data-label="外掛"><code class="ts-code">official.opay-cvs</code></td>
                                 <td data-label="付款方式">歐付寶超商代碼</td>
                             </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.opay-barcode</code></td>
+                                <td data-label="付款方式">歐付寶超商條碼</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="note">歐付寶超商條碼的程式留在版本庫，但尚未列入官方索引，這個版本不會載入，贊助頁也不會出現。</p>
+                <p class="note">八種方式都由核心載入，並寫進已簽署的官方索引。綠界四種共用一組商店代號、HashKey 與 HashIV，歐付寶四種共用另一組。開關與金鑰在儀表板「金流設定」（<code class="ts-code">/plugins/payments</code>）。至少啟用一種方式，那一家的欄位才出現。外掛總覽不再填金鑰。</p>
                 <div class="ts-grid is-2-columns is-stretched card-grid stack-gap">
                     <div class="column">
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">贊助頁看到什麼</h3>
-                        <p>只列出已啟用、而且必填欄位都已設定的方式。觀眾填顯示名稱、金額與留言。金額是整數新台幣，預設下限 30、上限 20000。</p>
+                        <p>只列出已啟用、而且該廠商必填欄位都已設定的方式。觀眾填顯示名稱、金額與留言。金額是整數新台幣，環境變數預設下限 30、上限 20000。營運者可以把下限調高，不能低於這個下限。</p>
                     </div>
                     </article>
                     </div>
@@ -149,11 +154,40 @@
             </div>
         </section>
 
+        <section class="block" id="donate">
+            <div class="ts-container">
+                <div class="section-head">
+                    <h2 class="ts-header">公開贊助頁可以自訂</h2>
+                    <p>側欄「贊助頁」改的是公開的 <code class="ts-code">/donate</code>。沒有儲存過的站維持預設標題、說明與金額。</p>
+                </div>
+                <div class="ts-grid is-2-columns is-stretched card-grid">
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">頭像、橫幅、主題色、標題</h3>
+                        <p>頭像與橫幅接受 PNG、JPEG、WebP。主題色預設 #F28500，這個顏色的按鈕文字是白色。標題、簡介與社群連結在同一頁。簡介是純文字，不會變成 HTML。</p>
+                    </div>
+                    </article>
+                    </div>
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">金額與背景</h3>
+                        <p>預設金額最多 6 個。最低金額可以調高，不能低於 <code class="ts-code">S4N_DONATION_MIN_TWD</code>（預設 30），也不能高於上限（預設 20000）。背景可以維持預設、改成純色，或上傳圖片。</p>
+                    </div>
+                    </article>
+                    </div>
+                </div>
+                <p class="note">步驟見 <a href="https://docs.donate-system.salmon4neko.com/guides/donate-page/"
+                        target="_blank" rel="noopener noreferrer">贊助頁客製化</a>。</p>
+            </div>
+        </section>
+
         <section class="block" id="overlays">
             <div class="ts-container">
                 <div class="section-head">
                     <h2 class="ts-header">提醒、目標、跑馬燈、聊天</h2>
-                    <p>四者共用同一條 OBS 網址、同一張畫布。重新產生網址後，舊的疊層權杖立即失效。</p>
+                    <p>四者共用同一條 OBS 網址、同一張畫布。位置可在畫布上拖曳，存成寬高比例。正式環境的疊層主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。重新產生網址後，舊的疊層權杖立即失效。</p>
                 </div>
                 <div class="ts-grid is-2-columns is-stretched card-grid">
                     <div class="column">
@@ -186,12 +220,12 @@
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">Twitch 聊天</h3>
-                        <p>來源與顯示是兩個外掛。伺服器可以匿名讀取聊天室。選填的 Client ID 與 Client Secret 以密文保存，不會出現在 OBS 網址。聊天文字也不會被當成 HTML。</p>
+                        <p>來源與顯示是兩個外掛，設定集中在聊天疊層那一頁。伺服器可以匿名讀取聊天室。選填的 Client ID 與 Client Secret 放在進階設定，不會出現在 OBS 網址。聊天文字也不會被當成 HTML。</p>
                     </div>
                     </article>
                     </div>
                 </div>
-                <p class="note">測試贊助會送到疊層並寫進事件紀錄，不建立訂單、不寫入帳本。YouTube 聊天來源還在路線圖上；事件形狀已預留，顯示外掛不必為了新來源改寫。把網址加進 OBS 的步驟見 <a
+                <p class="note">測試贊助會送到疊層並寫進事件紀錄，不建立訂單、不寫入帳本。YouTube 直播聊天外掛（Google OAuth）與 Twitch 訂閱、小奇點提醒（EventSub）還沒有隨這個版本提供。聊天事件形狀已預留 YouTube，顯示外掛不必為了新來源改寫。把網址加進 OBS 的步驟見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/operator/" target="_blank"
                         rel="noopener noreferrer">登入、外掛與疊層</a>。</p>
             </div>
@@ -229,7 +263,7 @@
                     </article>
                     </div>
                 </div>
-                <p class="note">新安裝的外掛預設停用。密文欄位留在外掛頁，畫面只顯示已設定或未設定。細節見 <a
+                <p class="note">目前有 13 個官方外掛，與核心一起發布。新安裝的外掛預設停用。外掛總覽負責啟用、更新與移除，不再填欄位。加密欄位在各設定頁下方的進階設定，畫面只顯示已設定或未設定；設定頁也可以移除外掛。細節見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/marketplace/" target="_blank"
                         rel="noopener noreferrer">外掛市集</a>。</p>
             </div>
@@ -271,20 +305,20 @@
                         <div class="ts-content">
                         <h3 class="ts-header">外掛</h3>
                         <ul>
-                            <li>金流：綠界、歐付寶。僅官方，一種方式一個外掛。</li>
-                            <li>疊層：提醒、目標、跑馬燈、聊天顯示。</li>
-                            <li>連接器：Twitch 聊天來源。</li>
+                            <li>金流：綠界、歐付寶各四種。僅官方，一種方式一個外掛，金鑰在金流設定。</li>
+                            <li>疊層：提醒、目標、跑馬燈、聊天顯示，同一張可拖曳的畫布。</li>
+                            <li>連接器：Twitch 聊天來源。設定集中在聊天頁。</li>
                         </ul>
                     </div>
                     </article>
                     </div>
                 </div>
-                <p class="note">正式環境由 Caddy 終止 TLS。儀表板與 API 同一個網域，OBS 疊層使用另一個主機名。PostgreSQL 不對外發布埠。映像在 GitHub Container Registry：</p>
+                <p class="note">正式環境由 Caddy 終止 TLS。儀表板與 API 同一個網域，OBS 疊層使用 <code class="ts-code">S4N_OVERLAY_HOST</code>。PostgreSQL 不對外發布埠。映像在 GitHub Container Registry：</p>
                 <div class="ts-wrap stack-row" role="list">
-                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-api</code></span>
-                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-web</code></span>
-                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-overlay</code></span>
-                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-docs</code></span>
+                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-donate-system-2.0-api</code></span>
+                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-donate-system-2.0-web</code></span>
+                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-donate-system-2.0-overlay</code></span>
+                    <span class="ts-badge is-outlined" role="listitem"><code class="ts-code">ghcr.io/salmon4neko-studio/s4n-donate-system-2.0-docs</code></span>
                 </div>
                 <p class="note">怎麼啟動見 <a href="deploy.html">自架說明</a>。</p>
             </div>
@@ -307,11 +341,11 @@
                         <tbody>
                             <tr>
                                 <td data-label="層面">執行環境</td>
-                                <td data-label="採用">Node.js 22</td>
+                                <td data-label="採用">Node.js 22（<code class="ts-code">engines</code> 為 22.13 以上）、pnpm</td>
                             </tr>
                             <tr>
                                 <td data-label="層面">API</td>
-                                <td data-label="採用">Hono、WebSocket</td>
+                                <td data-label="採用">Hono 4、WebSocket</td>
                             </tr>
                             <tr>
                                 <td data-label="層面">資料</td>
@@ -319,7 +353,11 @@
                             </tr>
                             <tr>
                                 <td data-label="層面">介面</td>
-                                <td data-label="採用">Vite、React 19、Tocas UI</td>
+                                <td data-label="採用">Vite 8、React 19、Tocas UI 5.7</td>
+                            </tr>
+                            <tr>
+                                <td data-label="層面">疊層樣式</td>
+                                <td data-label="採用">Tailwind CSS 4，字型與儀表板同一家族</td>
                             </tr>
                             <tr>
                                 <td data-label="層面">字型</td>
@@ -327,11 +365,11 @@
                             </tr>
                             <tr>
                                 <td data-label="層面">文件</td>
-                                <td data-label="採用">Starlight</td>
+                                <td data-label="採用">Astro 7、Starlight</td>
                             </tr>
                             <tr>
                                 <td data-label="層面">部署</td>
-                                <td data-label="採用">Docker、Caddy、GitHub Actions、GHCR</td>
+                                <td data-label="採用">Docker、Caddy 2.10、Coolify、GitHub Actions、GHCR（<code class="ts-code">linux/amd64</code>）</td>
                             </tr>
                         </tbody>
                     </table>
@@ -349,8 +387,8 @@
                     <div class="column">
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
-                        <h3 class="ts-header">主金鑰與密文</h3>
-                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛密鑰以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位，密文不能挪到別欄。全零的開發用金鑰在正式環境會拒絕啟動。</p>
+                        <h3 class="ts-header">主金鑰與進階設定</h3>
+                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛欄位以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位。金流金鑰改綁廠商（<code class="ts-code">ecpay</code>、<code class="ts-code">opay</code>）與欄位，不能挪到另一家。進階設定與金流設定只顯示已設定或未設定。全零的開發用金鑰在正式環境會拒絕啟動。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 會關掉 GitHub 發行版檢查。不設時，啟動與每 6 小時會查一次，市集的「檢查更新」也會再問。儀表板用 <code class="ts-code">GET /api/system/update</code> 讀結果，有新版本時工作台會提示。</p>
                     </div>
                     </article>
                     </div>

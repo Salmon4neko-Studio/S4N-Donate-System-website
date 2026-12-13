@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>自架說明 | S4N DONATE SYSTEM 2.0</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 的安裝與正式環境步驟在文件站。本頁只提供連結，不附部署教學。">
+        content="S4N DONATE SYSTEM 2.0 的安裝、Docker Compose、Coolify 與環境變數說明在文件站。本頁只提供連結，不附部署教學。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/deploy.html">
     <meta property="og:title" content="自架說明 | S4N DONATE SYSTEM 2.0">
-    <meta property="og:description" content="部署步驟在文件站：本機開發、正式環境、CI 與映像。">
+    <meta property="og:description" content="部署步驟在文件站：本機開發、Docker Compose、正式環境、Coolify、CI 與映像。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:url" content="https://donate-system.salmon4neko.com/deploy.html">
@@ -66,14 +66,14 @@
             <div class="ts-container">
                 <p class="ts-badge eyebrow">自架</p>
                 <h1 class="ts-header">部署步驟在文件站</h1>
-                <p class="lede">這個網站只介紹產品。本機開發、正式環境與映像說明都寫在文件站，避免這裡的步驟和儲存庫不一致。</p>
+                <p class="lede">這個網站只介紹產品。本機開發、Docker Compose、正式環境、Coolify 與映像說明都寫在文件站，避免這裡的步驟和儲存庫不一致。</p>
             </div>
         </header>
 
         <section class="block">
             <div class="ts-container">
                 <div class="ts-box is-start-indicated callout">
-                    <div class="ts-content"><p>2.0 沒有 Zeabur 範本，也沒有一鍵代管。1.0 的部署方式已不適用。正式環境使用 Docker 映像、Caddy 與 PostgreSQL 16，映像發布在 GitHub Container Registry。</p></div>
+                    <div class="ts-content"><p>2.0 沒有 Zeabur 範本，也沒有一鍵代管。1.0 的部署方式已不適用。正式環境使用 Docker 映像、Caddy 2.10 與 PostgreSQL 16。映像是 <code class="ts-code">ghcr.io/salmon4neko-studio/s4n-donate-system-2.0-api</code>、<code class="ts-code">s4n-donate-system-2.0-web</code>、<code class="ts-code">s4n-donate-system-2.0-overlay</code>、<code class="ts-code">s4n-donate-system-2.0-docs</code>。<code class="ts-code">compose.prod.yaml</code> 由這份 Caddy 終止 TLS。<code class="ts-code">compose.coolify.yaml</code> 給 Coolify v4：由 Coolify 的代理終止 TLS，儲存庫裡的 Caddy 只在內部轉送。</p></div>
                 </div>
                 <div class="ts-grid is-2-columns is-stretched link-grid stack-gap-lg">
                     <div class="column"><a class="ts-box s4n-card link-card" href="https://docs.donate-system.salmon4neko.com/guides/local-dev/"
@@ -88,6 +88,18 @@
                         <strong class="ts-header">正式環境</strong>
                         <span>網域、Caddy、資料庫與備份。</span>
                     </div></a></div>
+                    <div class="column"><a class="ts-box s4n-card link-card" href="https://docs.donate-system.salmon4neko.com/guides/compose/"
+                        target="_blank" rel="noopener noreferrer"><div class="ts-content">
+                        <span class="kicker">文件</span>
+                        <strong class="ts-header">Docker Compose</strong>
+                        <span>本機、正式環境與 Coolify 三份 Compose 的差別。</span>
+                    </div></a></div>
+                    <div class="column"><a class="ts-box s4n-card link-card" href="https://docs.donate-system.salmon4neko.com/guides/coolify/"
+                        target="_blank" rel="noopener noreferrer"><div class="ts-content">
+                        <span class="kicker">文件</span>
+                        <strong class="ts-header">Coolify</strong>
+                        <span>用 Coolify v4 拉 GHCR 映像。不是一鍵代管。</span>
+                    </div></a></div>
                     <div class="column"><a class="ts-box s4n-card link-card" href="https://docs.donate-system.salmon4neko.com/guides/ci/"
                         target="_blank" rel="noopener noreferrer"><div class="ts-content">
                         <span class="kicker">文件</span>
@@ -101,8 +113,11 @@
                         <span>主金鑰、埠與正式環境要核對的項目。</span>
                     </div></a></div>
                 </div>
+                <p class="note">正式環境與 Coolify 都要有 <code class="ts-code">S4N_DOMAIN</code>（儀表板、贊助頁與付款通知）、<code class="ts-code">S4N_OVERLAY_HOST</code>（疊層，必須是另一個主機名）與 <code class="ts-code">S4N_MASTER_KEY</code>（32 位元組的 Base64）。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 可關掉發行版檢查。Coolify 的資料庫密碼用 <code class="ts-code">SERVICE_PASSWORD_POSTGRES</code>；<code class="ts-code">compose.prod.yaml</code> 用 <code class="ts-code">POSTGRES_PASSWORD</code>。金額上下限的預設是 <code class="ts-code">S4N_DONATION_MIN_TWD=30</code>、<code class="ts-code">S4N_DONATION_MAX_TWD=20000</code>。值怎麼填見上面的文件，這裡不附步驟。</p>
                 <p class="note">金流設定見 <a href="https://docs.donate-system.salmon4neko.com/guides/payments/"
-                        target="_blank" rel="noopener noreferrer">綠界與歐付寶</a>。OBS 見 <a
+                        target="_blank" rel="noopener noreferrer">綠界與歐付寶</a>。贊助頁見 <a
+                        href="https://docs.donate-system.salmon4neko.com/guides/donate-page/" target="_blank"
+                        rel="noopener noreferrer">贊助頁客製化</a>。OBS 見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/operator/" target="_blank"
                         rel="noopener noreferrer">登入、外掛與疊層</a>。原始碼在 <a
                         href="https://github.com/Salmon4neko-Studio/S4N-Donate-System-2.0" target="_blank"
