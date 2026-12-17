@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>功能、架構與安全 | S4N DONATE SYSTEM 2.0</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 的 15 個官方外掛、金流設定、可自訂贊助頁、OBS 共用畫布，以及模組化單體與安全設計。">
+        content="S4N DONATE SYSTEM 2.0 的 16 個官方外掛、金流設定、Stripe Checkout、可自訂贊助頁、OBS 共用畫布，以及模組化單體與安全設計。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/features.html">
     <meta property="og:title" content="功能、架構與安全 | S4N DONATE SYSTEM 2.0">
-    <meta property="og:description" content="15 個官方外掛、金流設定、可自訂贊助頁、共用 OBS 畫布，以及模組化單體怎麼切。">
+    <meta property="og:description" content="16 個官方外掛、金流設定、Stripe Checkout、可自訂贊助頁、共用 OBS 畫布，以及模組化單體怎麼切。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:url" content="https://donate-system.salmon4neko.com/features.html">
@@ -126,16 +126,20 @@
                                 <td data-label="外掛"><code class="ts-code">official.opay-barcode</code></td>
                                 <td data-label="付款方式">歐付寶超商條碼</td>
                             </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.stripe-checkout</code></td>
+                                <td data-label="付款方式">Stripe 線上付款（Checkout，新台幣）</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="note">八種方式都由核心載入，並寫進已簽署的官方索引。綠界四種共用一組商店代號、HashKey 與 HashIV，歐付寶四種共用另一組。開關與金鑰在儀表板「金流設定」（<code class="ts-code">/plugins/payments</code>）。至少啟用一種方式，那一家的欄位才出現。外掛總覽不再填金鑰。</p>
+                <p class="note">九種方式都由核心載入，並寫進已簽署的官方索引。綠界四種共用一組商店代號、HashKey 與 HashIV，歐付寶四種共用另一組。Stripe 的 Secret Key 與 Webhook Signing Secret 是另一組，不跟前兩家共用。開關、金鑰與自訂顯示名稱在儀表板「金流設定」（<code class="ts-code">/plugins/payments</code>）。至少啟用一種方式，那一家的金鑰欄位才出現。外掛總覽不再填金鑰。</p>
                 <div class="ts-grid is-2-columns is-stretched card-grid stack-gap">
                     <div class="column">
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">贊助頁看到什麼</h3>
-                        <p>只列出已啟用、而且該廠商必填欄位都已設定的方式。觀眾填顯示名稱、金額與留言。金額是整數新台幣，環境變數預設下限 30、上限 20000。營運者可以把下限調高，不能低於這個下限。</p>
+                        <p>只列出已啟用、而且該廠商必填欄位都已設定的方式。按鈕文字用自訂顯示名稱，沒有自訂就用預設名稱。觀眾另外填自己的顯示名稱、金額與留言。金額是整數新台幣，環境變數預設下限 30、上限 20000。營運者可以把下限調高，不能低於這個下限。</p>
                     </div>
                     </article>
                     </div>
@@ -147,10 +151,28 @@
                     </div>
                     </article>
                     </div>
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">Stripe Checkout</h3>
+                        <p><code class="ts-code">official.stripe-checkout</code> 的預設名稱是「Stripe 線上付款」。伺服器建立 Checkout Session，幣別是新台幣，送到 Stripe 的金額是整數新台幣乘以 100。觀眾前往 <code class="ts-code">checkout.stripe.com</code>。入帳只看 Webhook，不看謝謝頁：以 HMAC-SHA256 驗證 <code class="ts-code">Stripe-Signature</code>，常數時間比對，時間戳超過 5 分鐘會拒絕。Secret Key 與 Webhook Signing Secret 加密存在 <code class="ts-code">stripe</code> 這一組，畫面只顯示已設定或未設定。Stripe 後台的 Custom Domain 會把結帳網址換成你的子網域。這個版本只接受 <code class="ts-code">checkout.stripe.com</code>，所以開了 Custom Domain 就無法前往付款。</p>
+                    </div>
+                    </article>
+                    </div>
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">自訂顯示名稱</h3>
+                        <p>金流設定裡，每一種付款方式都可以填自訂顯示名稱。這是贊助頁按鈕上的文字，不是觀眾填的名稱。選填，純文字，前後空白會拿掉，最多 40 字，不能換行。留空就回到預設，例如「綠界信用卡」或「Stripe 線上付款」。可以改成「國內信用卡」或「海外信用卡」。</p>
+                    </div>
+                    </article>
+                    </div>
                 </div>
-                <p class="note">帳本狀態有待付款、待繳費、已付款、已過期、待人工處理、失敗。設定步驟、回呼網址與測試站差別見 <a
+                <p class="note">帳本狀態有待付款、待繳費、已付款、已過期、待人工處理、失敗。綠界與歐付寶的設定步驟、回呼網址與測試站差別見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/payments/" target="_blank"
-                        rel="noopener noreferrer">綠界與歐付寶</a>。</p>
+                        rel="noopener noreferrer">綠界與歐付寶</a>。Stripe 的金鑰、Webhook 與新台幣換算見 <a
+                        href="https://docs.donate-system.salmon4neko.com/guides/stripe/" target="_blank"
+                        rel="noopener noreferrer">Stripe</a>。</p>
             </div>
         </section>
 
@@ -323,7 +345,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="note">金流 8 個，加上這張表的 7 個，簽過名的官方索引一共 15 個，與核心一起發布。新安裝的外掛預設停用。外掛總覽負責啟用、更新與移除，不再填欄位。加密欄位在各設定頁下方的進階設定，畫面只顯示已設定或未設定；設定頁也可以移除外掛。細節見 <a
+                <p class="note">金流 9 個，加上這張表的 7 個，簽過名的官方索引一共 16 個，與核心一起發布。新安裝的外掛預設停用。外掛總覽負責啟用、更新與移除，不再填欄位。加密欄位在各設定頁下方的進階設定，畫面只顯示已設定或未設定；設定頁也可以移除外掛。細節見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/marketplace/" target="_blank"
                         rel="noopener noreferrer">外掛市集</a>。</p>
             </div>
@@ -365,7 +387,7 @@
                         <div class="ts-content">
                         <h3 class="ts-header">外掛</h3>
                         <ul>
-                            <li>金流：綠界、歐付寶各四種。僅官方，一種方式一個外掛，金鑰在金流設定。</li>
+                            <li>金流：綠界、歐付寶各四種，以及 Stripe Checkout。僅官方，一種方式一個外掛，金鑰與自訂顯示名稱在金流設定。</li>
                             <li>疊層：提醒、目標、跑馬燈、聊天顯示、Twitch 訂閱提醒，同一張可拖曳的畫布。</li>
                             <li>連接器：Twitch 聊天與 YouTube 聊天。Twitch 的 Client ID 與 Client Secret 和訂閱提醒共用。聊天設定集中在聊天頁。</li>
                         </ul>
@@ -448,7 +470,7 @@
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">主金鑰與進階設定</h3>
-                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛欄位以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位。金流金鑰改綁廠商（<code class="ts-code">ecpay</code>、<code class="ts-code">opay</code>）與欄位，不能挪到另一家。Twitch 應用程式金鑰綁 <code class="ts-code">twitch</code>。YouTube 與 Twitch 的 OAuth 權杖分別綁 <code class="ts-code">oauth.youtube</code> 與 <code class="ts-code">oauth.twitch</code>。進階設定與金流設定只顯示已設定或未設定。全零的開發用金鑰在正式環境會拒絕啟動。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 會關掉 GitHub 發行版檢查。不設時，啟動與每 6 小時會查一次，市集的「檢查更新」也會再問。儀表板用 <code class="ts-code">GET /api/system/update</code> 讀結果，有新版本時工作台會提示。</p>
+                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛欄位以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位。金流金鑰改綁廠商（<code class="ts-code">ecpay</code>、<code class="ts-code">opay</code>、<code class="ts-code">stripe</code>）與欄位，不能挪到另一家。Twitch 應用程式金鑰綁 <code class="ts-code">twitch</code>。YouTube 與 Twitch 的 OAuth 權杖分別綁 <code class="ts-code">oauth.youtube</code> 與 <code class="ts-code">oauth.twitch</code>。進階設定與金流設定只顯示已設定或未設定。全零的開發用金鑰在正式環境會拒絕啟動。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 會關掉 GitHub 發行版檢查。不設時，啟動與每 6 小時會查一次，市集的「檢查更新」也會再問。儀表板用 <code class="ts-code">GET /api/system/update</code> 讀結果，有新版本時工作台會提示。</p>
                     </div>
                     </article>
                     </div>

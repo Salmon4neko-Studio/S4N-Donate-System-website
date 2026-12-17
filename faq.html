@@ -80,8 +80,8 @@
                         <ul class="check-list">
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>模組化單體，以及簽過名的外掛市集</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>營運者初次設定、登入，與伺服器端工作階段。密碼為 Argon2id</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>15 個官方外掛。綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼，另有 YouTube 聊天與 Twitch 訂閱提醒</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>金流設定：各方式獨立開關，一家廠商共用一組金鑰</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>16 個官方外掛。綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼，另有 Stripe Checkout、YouTube 聊天與 Twitch 訂閱提醒</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>金流設定：各方式獨立開關，一家廠商共用一組金鑰，每種方式可以自訂顯示名稱</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>帳本狀態，以及不進帳本的測試贊助</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助提醒、目標、跑馬燈、Twitch 與 YouTube 聊天，以及 Twitch 訂閱提醒。同一張畫布，疊層使用獨立主機</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>聊天來源的設定集中在聊天疊層那一頁。Twitch 的 Client ID 與 Client Secret 和訂閱提醒共用</li>
@@ -141,9 +141,20 @@
                 </details>
 
                 <details class="ts-box ts-accordion faq-box">
-                    <summary>可以同時用綠界和歐付寶嗎？</summary>
+                    <summary>可以同時用綠界、歐付寶和 Stripe 嗎？</summary>
                     <div class="faq-content">
-                        <p>可以。每一種付款方式都是獨立的官方外掛，要在金流設定各自啟用。商店代號、HashKey 與 HashIV 一家一份：綠界四種共用一組，歐付寶四種共用另一組。官方索引包含綠界與歐付寶的信用卡、ATM、超商代碼、超商條碼。</p>
+                        <p>可以，也可以一併啟用 Stripe。每一種付款方式都是獨立的官方外掛，要在金流設定各自啟用。商店代號、HashKey 與 HashIV 一家一份：綠界四種共用一組，歐付寶四種共用另一組。Stripe 的 Secret Key 與 Webhook Signing Secret 是第三組。<code class="ts-code">official.stripe-checkout</code> 由伺服器建立 Checkout Session，收新台幣，Webhook 以 HMAC-SHA256 驗證。官方索引包含綠界與歐付寶的信用卡、ATM、超商代碼、超商條碼，以及 Stripe 線上付款。步驟見 <a
+                                href="https://docs.donate-system.salmon4neko.com/guides/payments/" target="_blank"
+                                rel="noopener noreferrer">綠界與歐付寶</a> 與 <a
+                                href="https://docs.donate-system.salmon4neko.com/guides/stripe/" target="_blank"
+                                rel="noopener noreferrer">Stripe</a>。</p>
+                    </div>
+                </details>
+
+                <details class="ts-box ts-accordion faq-box">
+                    <summary>贊助頁上的付款按鈕可以改名稱嗎？</summary>
+                    <div class="faq-content">
+                        <p>可以。金流設定裡每一種方式都有自訂顯示名稱，選填，純文字，最多 40 字。留空就用預設，例如「綠界信用卡」或「Stripe 線上付款」。可以寫成「國內信用卡」或「海外信用卡」。這是按鈕上的文字，不是觀眾填的名稱。名稱不是金鑰，清空會回到預設。</p>
                     </div>
                 </details>
 
