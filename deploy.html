@@ -113,7 +113,7 @@
                         <span>主金鑰、埠與正式環境要核對的項目。</span>
                     </div></a></div>
                 </div>
-                <p class="note">正式環境與 Coolify 都要有 <code class="ts-code">S4N_DOMAIN</code>（儀表板、贊助頁與付款通知）、<code class="ts-code">S4N_OVERLAY_HOST</code>（疊層，必須是另一個主機名）與 <code class="ts-code">S4N_MASTER_KEY</code>（32 位元組的 Base64）。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 可關掉發行版檢查。Coolify 的資料庫密碼用 <code class="ts-code">SERVICE_PASSWORD_POSTGRES</code>；<code class="ts-code">compose.prod.yaml</code> 用 <code class="ts-code">POSTGRES_PASSWORD</code>。金額上下限的預設是 <code class="ts-code">S4N_DONATION_MIN_TWD=30</code>、<code class="ts-code">S4N_DONATION_MAX_TWD=20000</code>。值怎麼填見上面的文件，這裡不附步驟。</p>
+                <p class="note">正式環境與 Coolify 都要有 <code class="ts-code">S4N_DOMAIN</code>（儀表板、贊助頁與付款通知）、<code class="ts-code">S4N_OVERLAY_HOST</code>（疊層，必須是另一個主機名）與 <code class="ts-code">S4N_MASTER_KEY</code>（32 位元組的 Base64）。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 可關掉發行版檢查。Coolify 的資料庫密碼用 <code class="ts-code">SERVICE_PASSWORD_POSTGRES</code>；<code class="ts-code">compose.prod.yaml</code> 用 <code class="ts-code">POSTGRES_PASSWORD</code>。金額上下限的預設是 <code class="ts-code">S4N_DONATION_MIN_TWD=30</code>、<code class="ts-code">S4N_DONATION_MAX_TWD=20000</code>。YouTube 聊天與 Twitch 訂閱提醒沒有另外的環境變數：OAuth 重新導向網址由 <code class="ts-code">S4N_DASHBOARD_ORIGIN</code> 組成。值怎麼填見上面的文件，這裡不附步驟。</p>
                 <p class="note">金流設定見 <a href="https://docs.donate-system.salmon4neko.com/guides/payments/"
                         target="_blank" rel="noopener noreferrer">綠界與歐付寶</a>。贊助頁見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/donate-page/" target="_blank"
