@@ -155,7 +155,7 @@
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">Stripe Checkout</h3>
-                        <p><code class="ts-code">official.stripe-checkout</code> 的預設名稱是「Stripe 線上付款」。伺服器建立 Checkout Session，幣別是新台幣，送到 Stripe 的金額是整數新台幣乘以 100。觀眾前往 <code class="ts-code">checkout.stripe.com</code>。入帳只看 Webhook，不看謝謝頁：以 HMAC-SHA256 驗證 <code class="ts-code">Stripe-Signature</code>，常數時間比對，時間戳超過 5 分鐘會拒絕。Secret Key 與 Webhook Signing Secret 加密存在 <code class="ts-code">stripe</code> 這一組，畫面只顯示已設定或未設定。Stripe 後台的 Custom Domain 會把結帳網址換成你的子網域。這個版本只接受 <code class="ts-code">checkout.stripe.com</code>，所以開了 Custom Domain 就無法前往付款。</p>
+                        <p><code class="ts-code">official.stripe-checkout</code> 的預設名稱是「Stripe 線上付款」。伺服器建立 Checkout Session，幣別是新台幣，送到 Stripe 的金額是整數新台幣乘以 100。觀眾前往 <code class="ts-code">checkout.stripe.com</code>，或 Stripe 後台已驗證的 HTTPS Custom Domain，路徑是 <code class="ts-code">/c/pay/</code>。開了 Custom Domain 就直接用那個子網域，不必在這裡另外設定。入帳只看 Webhook，不看謝謝頁：以 HMAC-SHA256 驗證 <code class="ts-code">Stripe-Signature</code>，常數時間比對，時間戳超過 5 分鐘會拒絕。Secret Key 與 Webhook Signing Secret 加密存在 <code class="ts-code">stripe</code> 這一組，畫面只顯示已設定或未設定。</p>
                     </div>
                     </article>
                     </div>

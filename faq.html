@@ -143,7 +143,7 @@
                 <details class="ts-box ts-accordion faq-box">
                     <summary>可以同時用綠界、歐付寶和 Stripe 嗎？</summary>
                     <div class="faq-content">
-                        <p>可以，也可以一併啟用 Stripe。每一種付款方式都是獨立的官方外掛，要在金流設定各自啟用。商店代號、HashKey 與 HashIV 一家一份：綠界四種共用一組，歐付寶四種共用另一組。Stripe 的 Secret Key 與 Webhook Signing Secret 是第三組。<code class="ts-code">official.stripe-checkout</code> 由伺服器建立 Checkout Session，收新台幣，Webhook 以 HMAC-SHA256 驗證。官方索引包含綠界與歐付寶的信用卡、ATM、超商代碼、超商條碼，以及 Stripe 線上付款。步驟見 <a
+                        <p>可以，也可以一併啟用 Stripe。每一種付款方式都是獨立的官方外掛，要在金流設定各自啟用。商店代號、HashKey 與 HashIV 一家一份：綠界四種共用一組，歐付寶四種共用另一組。Stripe 的 Secret Key 與 Webhook Signing Secret 是第三組。<code class="ts-code">official.stripe-checkout</code> 由伺服器建立 Checkout Session，收新台幣，Webhook 以 HMAC-SHA256 驗證。結帳可以走 <code class="ts-code">checkout.stripe.com</code>，也可以走 Stripe 後台已驗證的 HTTPS Custom Domain，路徑是 <code class="ts-code">/c/pay/</code>，不必在這裡另外設定。官方索引包含綠界與歐付寶的信用卡、ATM、超商代碼、超商條碼，以及 Stripe 線上付款。步驟見 <a
                                 href="https://docs.donate-system.salmon4neko.com/guides/payments/" target="_blank"
                                 rel="noopener noreferrer">綠界與歐付寶</a> 與 <a
                                 href="https://docs.donate-system.salmon4neko.com/guides/stripe/" target="_blank"
