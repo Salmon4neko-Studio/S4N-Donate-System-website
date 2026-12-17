@@ -642,7 +642,8 @@ h3 {
 }
 
 .slot-ticker,
-.slot-chat {
+.slot-chat,
+.slot-twitch {
     grid-column: 1 / -1;
 }
 
@@ -1453,7 +1454,8 @@ a.social-btn:active {
     .slot-alert,
     .slot-goal,
     .slot-ticker,
-    .slot-chat {
+    .slot-chat,
+    .slot-twitch {
         grid-column: auto;
         grid-row: auto;
     }

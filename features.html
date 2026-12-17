@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>功能、架構與安全 | S4N DONATE SYSTEM 2.0</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 的 13 個官方外掛、金流設定、可自訂贊助頁、OBS 共用畫布，以及模組化單體與安全設計。">
+        content="S4N DONATE SYSTEM 2.0 的 15 個官方外掛、金流設定、可自訂贊助頁、OBS 共用畫布，以及模組化單體與安全設計。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/features.html">
     <meta property="og:title" content="功能、架構與安全 | S4N DONATE SYSTEM 2.0">
-    <meta property="og:description" content="13 個官方外掛、金流設定、可自訂贊助頁、共用 OBS 畫布，以及模組化單體怎麼切。">
+    <meta property="og:description" content="15 個官方外掛、金流設定、可自訂贊助頁、共用 OBS 畫布，以及模組化單體怎麼切。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_TW">
     <meta property="og:url" content="https://donate-system.salmon4neko.com/features.html">
@@ -164,8 +164,8 @@
                     <div class="column">
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
-                        <h3 class="ts-header">頭像、橫幅、主題色、標題</h3>
-                        <p>頭像與橫幅接受 PNG、JPEG、WebP。主題色預設 #F28500，這個顏色的按鈕文字是白色。標題、簡介與社群連結在同一頁。簡介是純文字，不會變成 HTML。</p>
+                        <h3 class="ts-header">網站名稱、頭像、橫幅、主題色、標題</h3>
+                        <p>「網站名稱」選填，最多 60 字，用作公開贊助頁的瀏覽器分頁標題。留空則用「S4N 捐款系統」。頁面上的大標題仍是另一欄。頭像與橫幅接受 PNG、JPEG、WebP。主題色預設 #F28500，這個顏色的按鈕文字是白色。標題、簡介與社群連結在同一頁。簡介是純文字，不會變成 HTML。</p>
                     </div>
                     </article>
                     </div>
@@ -186,8 +186,8 @@
         <section class="block" id="overlays">
             <div class="ts-container">
                 <div class="section-head">
-                    <h2 class="ts-header">提醒、目標、跑馬燈、聊天</h2>
-                    <p>四者共用同一條 OBS 網址、同一張畫布。位置可在畫布上拖曳，存成寬高比例。正式環境的疊層主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。重新產生網址後，舊的疊層權杖立即失效。</p>
+                    <h2 class="ts-header">提醒、目標、跑馬燈、聊天與 Twitch 訂閱</h2>
+                    <p>這些疊層共用同一條 OBS 網址、同一張畫布。Twitch 訂閱提醒是自己的一塊。位置可在畫布上拖曳，存成寬高比例。正式環境的疊層主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。重新產生網址後，舊的疊層權杖立即失效。</p>
                 </div>
                 <div class="ts-grid is-2-columns is-stretched card-grid">
                     <div class="column">
@@ -219,15 +219,35 @@
                     <div class="column">
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
-                        <h3 class="ts-header">Twitch 聊天</h3>
-                        <p>來源與顯示是兩個外掛，設定集中在聊天疊層那一頁。伺服器可以匿名讀取聊天室。選填的 Client ID 與 Client Secret 放在進階設定，不會出現在 OBS 網址。聊天文字也不會被當成 HTML。</p>
+                        <h3 class="ts-header">Twitch 與 YouTube 聊天</h3>
+                        <p><code class="ts-code">official.twitch-chat</code> 與 <code class="ts-code">official.youtube-chat</code> 是來源，<code class="ts-code">official.chat-overlay</code> 只顯示已正規化的聊天事件，設定集中在聊天疊層那一頁。Twitch 可以匿名讀取聊天室。選填的 Client ID 與 Client Secret 存在 Twitch 廠商層，和 Twitch 訂閱提醒共用，放在進階設定，不會出現在 OBS 網址。YouTube 用 Data API v3，以 Google OAuth 連線，權杖加密儲存。聊天文字也不會被當成 HTML。</p>
+                    </div>
+                    </article>
+                    </div>
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">Twitch 訂閱提醒</h3>
+                        <p><code class="ts-code">official.twitch-alerts</code> 用 EventSub 顯示訂閱、續訂、贈訂與小奇點，在畫布上是自己的一塊。這些提醒不是贊助，不寫入帳本，也不推進目標。Twitch 應用程式的 Client ID 與 Client Secret 和聊天來源共用。</p>
+                    </div>
+                    </article>
+                    </div>
+                    <div class="column">
+                    <article class="ts-box s4n-card plain-card">
+                        <div class="ts-content">
+                        <h3 class="ts-header">在 OBS 顯示疊層位置</h3>
+                        <p>畫布設定打開後，已連線的瀏覽器來源會在每個已放置的區塊外圍畫上外框，並標上中文名稱。拖曳後按儲存位置，外框才跟著移動。十分鐘後自動關閉，API 重啟也會關掉。</p>
                     </div>
                     </article>
                     </div>
                 </div>
-                <p class="note">測試贊助會送到疊層並寫進事件紀錄，不建立訂單、不寫入帳本。YouTube 直播聊天外掛（Google OAuth）與 Twitch 訂閱、小奇點提醒（EventSub）還沒有隨這個版本提供。聊天事件形狀已預留 YouTube，顯示外掛不必為了新來源改寫。把網址加進 OBS 的步驟見 <a
+                <p class="note">測試贊助會送到疊層並寫進事件紀錄，不建立訂單、不寫入帳本。把網址加進 OBS 的步驟見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/operator/" target="_blank"
-                        rel="noopener noreferrer">登入、外掛與疊層</a>。</p>
+                        rel="noopener noreferrer">登入、外掛與疊層</a>。YouTube 見 <a
+                        href="https://docs.donate-system.salmon4neko.com/guides/youtube-chat/" target="_blank"
+                        rel="noopener noreferrer">YouTube 直播聊天</a>。訂閱與小奇點見 <a
+                        href="https://docs.donate-system.salmon4neko.com/guides/twitch-alerts/" target="_blank"
+                        rel="noopener noreferrer">Twitch 訂閱與小奇點</a>。</p>
             </div>
         </section>
 
@@ -263,7 +283,47 @@
                     </article>
                     </div>
                 </div>
-                <p class="note">目前有 13 個官方外掛，與核心一起發布。新安裝的外掛預設停用。外掛總覽負責啟用、更新與移除，不再填欄位。加密欄位在各設定頁下方的進階設定，畫面只顯示已設定或未設定；設定頁也可以移除外掛。細節見 <a
+                <div class="ts-box table-wrap stack-gap">
+                    <table class="ts-table data">
+                        <thead>
+                            <tr>
+                                <th scope="col">外掛</th>
+                                <th scope="col">角色</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.alerts</code></td>
+                                <td data-label="角色">贊助提醒：範本、顏色、動畫與提示音</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.goals</code></td>
+                                <td data-label="角色">目標進度：只計算已入帳的贊助</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.ticker</code></td>
+                                <td data-label="角色">跑馬燈：純文字，可接最近的已付款贊助</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.chat-overlay</code></td>
+                                <td data-label="角色">聊天顯示：只訂閱已正規化的聊天事件</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.twitch-chat</code></td>
+                                <td data-label="角色">Twitch 聊天來源：匿名讀取聊天室</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.youtube-chat</code></td>
+                                <td data-label="角色">YouTube 直播聊天：Data API v3 與 Google OAuth</td>
+                            </tr>
+                            <tr>
+                                <td data-label="外掛"><code class="ts-code">official.twitch-alerts</code></td>
+                                <td data-label="角色">Twitch 訂閱、續訂、贈訂與小奇點：EventSub，自己的疊層區塊</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">金流 8 個，加上這張表的 7 個，簽過名的官方索引一共 15 個，與核心一起發布。新安裝的外掛預設停用。外掛總覽負責啟用、更新與移除，不再填欄位。加密欄位在各設定頁下方的進階設定，畫面只顯示已設定或未設定；設定頁也可以移除外掛。細節見 <a
                         href="https://docs.donate-system.salmon4neko.com/guides/marketplace/" target="_blank"
                         rel="noopener noreferrer">外掛市集</a>。</p>
             </div>
@@ -306,8 +366,8 @@
                         <h3 class="ts-header">外掛</h3>
                         <ul>
                             <li>金流：綠界、歐付寶各四種。僅官方，一種方式一個外掛，金鑰在金流設定。</li>
-                            <li>疊層：提醒、目標、跑馬燈、聊天顯示，同一張可拖曳的畫布。</li>
-                            <li>連接器：Twitch 聊天來源。設定集中在聊天頁。</li>
+                            <li>疊層：提醒、目標、跑馬燈、聊天顯示、Twitch 訂閱提醒，同一張可拖曳的畫布。</li>
+                            <li>連接器：Twitch 聊天與 YouTube 聊天。Twitch 的 Client ID 與 Client Secret 和訂閱提醒共用。聊天設定集中在聊天頁。</li>
                         </ul>
                     </div>
                     </article>
@@ -388,7 +448,7 @@
                     <article class="ts-box s4n-card plain-card">
                         <div class="ts-content">
                         <h3 class="ts-header">主金鑰與進階設定</h3>
-                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛欄位以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位。金流金鑰改綁廠商（<code class="ts-code">ecpay</code>、<code class="ts-code">opay</code>）與欄位，不能挪到另一家。進階設定與金流設定只顯示已設定或未設定。全零的開發用金鑰在正式環境會拒絕啟動。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 會關掉 GitHub 發行版檢查。不設時，啟動與每 6 小時會查一次，市集的「檢查更新」也會再問。儀表板用 <code class="ts-code">GET /api/system/update</code> 讀結果，有新版本時工作台會提示。</p>
+                        <p>伺服器放一把 <code class="ts-code">S4N_MASTER_KEY</code>。外掛欄位以 AES-256-GCM 密封，附加驗證資料綁定外掛與欄位。金流金鑰改綁廠商（<code class="ts-code">ecpay</code>、<code class="ts-code">opay</code>）與欄位，不能挪到另一家。Twitch 應用程式金鑰綁 <code class="ts-code">twitch</code>。YouTube 與 Twitch 的 OAuth 權杖分別綁 <code class="ts-code">oauth.youtube</code> 與 <code class="ts-code">oauth.twitch</code>。進階設定與金流設定只顯示已設定或未設定。全零的開發用金鑰在正式環境會拒絕啟動。<code class="ts-code">S4N_UPDATE_CHECK=0</code> 會關掉 GitHub 發行版檢查。不設時，啟動與每 6 小時會查一次，市集的「檢查更新」也會再問。儀表板用 <code class="ts-code">GET /api/system/update</code> 讀結果，有新版本時工作台會提示。</p>
                     </div>
                     </article>
                     </div>

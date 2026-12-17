@@ -80,12 +80,13 @@
                         <ul class="check-list">
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>模組化單體，以及簽過名的外掛市集</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>營運者初次設定、登入，與伺服器端工作階段。密碼為 Argon2id</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>13 個官方外掛。綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>15 個官方外掛。綠界與歐付寶各有信用卡、ATM、超商代碼、超商條碼，另有 YouTube 聊天與 Twitch 訂閱提醒</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>金流設定：各方式獨立開關，一家廠商共用一組金鑰</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>帳本狀態，以及不進帳本的測試贊助</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助提醒、目標、跑馬燈、Twitch 聊天。同一張畫布，疊層使用獨立主機</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>聊天來源的設定集中在聊天疊層那一頁</li>
-                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助頁可改頭像、橫幅、主題色與標題</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助提醒、目標、跑馬燈、Twitch 與 YouTube 聊天，以及 Twitch 訂閱提醒。同一張畫布，疊層使用獨立主機</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>聊天來源的設定集中在聊天疊層那一頁。Twitch 的 Client ID 與 Client Secret 和訂閱提醒共用</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>贊助頁可改網站名稱、頭像、橫幅、主題色與標題</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i>畫布可開「在 OBS 顯示疊層位置」，十分鐘後自動關閉</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>以主金鑰密封外掛欄位。進階設定只顯示已設定或未設定</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>設定頁可以移除外掛</li>
                             <li><i class="fa-solid fa-check" aria-hidden="true"></i>GitHub 發行版檢查。設 <code class="ts-code">S4N_UPDATE_CHECK=0</code> 可關閉</li>
@@ -100,8 +101,6 @@
                         <div class="ts-content">
                         <h2 class="ts-header">規劃中</h2>
                         <ul class="check-list">
-                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>官方 YouTube 直播聊天外掛（Google OAuth）。顯示外掛沿用同一份聊天事件，不必改寫。這個版本還沒有。</li>
-                            <li><i class="fa-regular fa-circle" aria-hidden="true"></i>官方 Twitch 訂閱與小奇點提醒（EventSub）。這個版本還沒有。</li>
                             <li><i class="fa-regular fa-circle" aria-hidden="true"></i>多個 API 實例共用的登入限流。目前的計數在單一程序的記憶體裡。</li>
                         </ul>
                         <p class="removed-note"><span class="ts-badge pill">已移除</span>語音合成（TTS）已自這個版本移除，不會列入後續規劃。</p>
@@ -135,7 +134,7 @@
                 <details class="ts-box ts-accordion faq-box">
                     <summary>OBS 要加幾個瀏覽器來源？</summary>
                     <div class="faq-content">
-                        <p>一個。提醒、目標、跑馬燈與聊天顯示共用同一條網址、同一張畫布，位置可以拖曳。網址從儀表板的疊層頁產生。正式環境的主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。步驟見 <a
+                        <p>一個。提醒、目標、跑馬燈、聊天顯示與 Twitch 訂閱提醒共用同一條網址、同一張畫布，位置可以拖曳。Twitch 訂閱提醒是自己的一塊。畫布可以打開「在 OBS 顯示疊層位置」，已連線的瀏覽器來源會畫出各區塊外框，十分鐘後自動關閉，API 重啟也會關掉。網址從儀表板的疊層頁產生。正式環境的主機是 <code class="ts-code">S4N_OVERLAY_HOST</code>，必須和儀表板分開。步驟見 <a
                                 href="https://docs.donate-system.salmon4neko.com/guides/operator/" target="_blank"
                                 rel="noopener noreferrer">登入、外掛與疊層</a>。</p>
                     </div>
@@ -158,9 +157,20 @@
                 <details class="ts-box ts-accordion faq-box">
                     <summary>贊助頁可以改外觀嗎？</summary>
                     <div class="faq-content">
-                        <p>可以。儀表板的贊助頁可改頭像、橫幅、主題色、標題、簡介、社群連結與背景，也可以調整預設金額，以及不低於環境變數的最低金額。步驟見 <a
+                        <p>可以。儀表板的贊助頁可改網站名稱、頭像、橫幅、主題色、標題、簡介、社群連結與背景，也可以調整預設金額，以及不低於環境變數的最低金額。網站名稱選填，最多 60 字，用作瀏覽器分頁標題；留空則用「S4N 捐款系統」。頁面上的大標題仍是另一欄。步驟見 <a
                                 href="https://docs.donate-system.salmon4neko.com/guides/donate-page/" target="_blank"
                                 rel="noopener noreferrer">贊助頁客製化</a>。</p>
+                    </div>
+                </details>
+
+                <details class="ts-box ts-accordion faq-box">
+                    <summary>可以接 YouTube 聊天，或顯示 Twitch 訂閱嗎？</summary>
+                    <div class="faq-content">
+                        <p>可以。<code class="ts-code">official.youtube-chat</code> 用 YouTube Data API v3 與 Google OAuth 讀取直播聊天，送到同一塊聊天疊層。Super Chat 只出現在聊天，不寫入帳本。<code class="ts-code">official.twitch-alerts</code> 用 EventSub 顯示訂閱、續訂、贈訂與小奇點，在畫布上是自己的一塊，不寫入帳本，也不推進目標。Twitch 應用程式的 Client ID 與 Client Secret 存在廠商層，聊天徽章與訂閱提醒共用。步驟見 <a
+                                href="https://docs.donate-system.salmon4neko.com/guides/youtube-chat/" target="_blank"
+                                rel="noopener noreferrer">YouTube 直播聊天</a> 與 <a
+                                href="https://docs.donate-system.salmon4neko.com/guides/twitch-alerts/" target="_blank"
+                                rel="noopener noreferrer">Twitch 訂閱與小奇點</a>。</p>
                     </div>
                 </details>
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S4N DONATE SYSTEM 2.0 | 開源自架的實況主贊助平台</title>
     <meta name="description"
-        content="S4N DONATE SYSTEM 2.0 是從零重寫的自架贊助平台。13 個官方外掛、一家一份的金流設定、可自訂的贊助頁，以及共用同一條 OBS 網址的提醒、目標、跑馬燈與 Twitch 聊天。">
+        content="S4N DONATE SYSTEM 2.0 是從零重寫的自架贊助平台。15 個官方外掛、一家一份的金流設定、可自訂的贊助頁，以及共用同一條 OBS 網址的提醒、目標、跑馬燈、聊天與 Twitch 訂閱提醒。">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://donate-system.salmon4neko.com/">
     <meta property="og:title" content="S4N DONATE SYSTEM 2.0">
@@ -70,7 +70,7 @@
                     <p class="ts-badge eyebrow">從零重寫 · MIT · 自架</p>
                     <h1 class="ts-header">實況主自己架的<br>贊助平台</h1>
                     <p class="lede">
-                        S4N DONATE SYSTEM 2.0 讓營運者在儀表板管理金流與疊層，觀眾在公開贊助頁付款，OBS 用同一條瀏覽器來源網址顯示提醒、目標、跑馬燈與聊天。
+                        S4N DONATE SYSTEM 2.0 讓營運者在儀表板管理金流與疊層，觀眾在公開贊助頁付款，OBS 用同一條瀏覽器來源網址顯示提醒、目標、跑馬燈、聊天與 Twitch 訂閱提醒。
                     </p>
                     <p class="lede">
                         這不是舊系統的遷移。優先順序是安全、美感，然後才是開發容易。
@@ -109,10 +109,16 @@
                         </div>
                         <div class="slot slot-chat">
                             <span class="slot-label">聊天</span>
-                            <strong>Twitch 來源 · 聊天顯示</strong>
+                            <strong>Twitch 與 YouTube</strong>
+                            <p>來源分開，顯示共用一塊。</p>
+                        </div>
+                        <div class="slot slot-twitch">
+                            <span class="slot-label">Twitch 訂閱</span>
+                            <strong>訂閱、贈訂、小奇點</strong>
+                            <p>自己的一塊。不進帳本。</p>
                         </div>
                     </div>
-                    <figcaption>示意。四種疊層共用一張畫布，位置可在畫布上調整。此圖不是產品截圖。</figcaption>
+                    <figcaption>示意。提醒、目標、跑馬燈、聊天與 Twitch 訂閱提醒共用一張畫布，位置可在畫布上調整。此圖不是產品截圖。</figcaption>
                 </figure>
             </div>
         </section>
@@ -177,7 +183,7 @@
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div>
                         <h3 class="ts-header">外掛市集</h3>
-                        <p>13 個官方外掛與核心一起發布。索引宣告版本、權限與套件摘要。外掛總覽負責啟用、更新與移除，不再填欄位。</p>
+                        <p>15 個官方外掛與核心一起發布。索引宣告版本、權限與套件摘要。外掛總覽負責啟用、更新與移除，不再填欄位。</p>
                         <a class="more" href="features.html#plugins">市集怎麼運作</a>
                     </div>
                     </article>
@@ -197,7 +203,7 @@
                         <div class="ts-content">
                         <div class="card-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></div>
                         <h3 class="ts-header">一張 OBS 畫布</h3>
-                        <p>提醒、目標、跑馬燈與 Twitch 聊天共用網址，位置可在畫布上拖曳。正式環境的疊層使用獨立主機。目標只計算已入帳的贊助。測試贊助不進帳本。</p>
+                        <p>提醒、目標、跑馬燈、聊天與 Twitch 訂閱提醒共用網址，位置可在畫布上拖曳。畫布可以打開「在 OBS 顯示疊層位置」，十分鐘後自動關閉。正式環境的疊層使用獨立主機。目標只計算已入帳的贊助。測試贊助不進帳本。</p>
                         <a class="more" href="features.html#overlays">疊層內容</a>
                     </div>
                     </article>
@@ -219,8 +225,8 @@
                 <ul class="fact-list">
                     <li class="ts-box"><div class="ts-content"><strong>授權</strong><span>MIT。</span></div></li>
                     <li class="ts-box"><div class="ts-content"><strong>語言</strong><span>介面與文件以繁體中文為主。</span></div></li>
-                    <li class="ts-box"><div class="ts-content"><strong>贊助頁</strong><span>可改頭像、橫幅、主題色與標題。</span></div></li>
-                    <li class="ts-box"><div class="ts-content"><strong>還沒有的</strong><span>YouTube 直播聊天外掛、Twitch 訂閱與小奇點提醒、多個 API 實例共用的登入限流。語音合成已移除。</span></div></li>
+                    <li class="ts-box"><div class="ts-content"><strong>贊助頁</strong><span>可改網站名稱、頭像、橫幅、主題色與標題。</span></div></li>
+                    <li class="ts-box"><div class="ts-content"><strong>還沒有的</strong><span>多個 API 實例共用的登入限流。語音合成已移除。</span></div></li>
                 </ul>
             </div>
         </section>
